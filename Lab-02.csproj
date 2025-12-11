@@ -67,11 +67,59 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DangKyThanhVien.aspx" />
     <Content Include="DonDatHang.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="Images\Add.gif" />
+    <Content Include="Images\AddB.gif" />
+    <Content Include="Images\Article.gif" />
+    <Content Include="Images\Cancel.gif" />
+    <Content Include="Images\delete.gif" />
+    <Content Include="Images\disk.gif" />
+    <Content Include="Images\dn.gif" />
+    <Content Include="Images\edit.gif" />
+    <Content Include="Images\email.gif" />
+    <Content Include="Images\Function.gif" />
+    <Content Include="Images\GoBack.gif" />
+    <Content Include="Images\Group.gif" />
+    <Content Include="Images\Help.gif" />
+    <Content Include="Images\Home.gif" />
+    <Content Include="Images\icon4.gif" />
+    <Content Include="Images\icon_users.gif" />
+    <Content Include="Images\Info.gif" />
+    <Content Include="Images\key.gif" />
+    <Content Include="Images\Learning.gif" />
+    <Content Include="Images\lock.gif" />
+    <Content Include="Images\lt.gif" />
+    <Content Include="Images\manager.gif" />
+    <Content Include="Images\OK.gif" />
+    <Content Include="Images\Orange_Learning.gif" />
+    <Content Include="Images\plugin.gif" />
+    <Content Include="Images\PortalSettings.gif" />
+    <Content Include="Images\printButton.png" />
+    <Content Include="Images\Properties.gif" />
+    <Content Include="Images\Publish.gif" />
+    <Content Include="Images\Question.gif" />
+    <Content Include="Images\Reset.gif" />
+    <Content Include="Images\rt.gif" />
+    <Content Include="Images\Security.gif" />
+    <Content Include="Images\Settings.gif" />
+    <Content Include="Images\SmallDownload.gif" />
+    <Content Include="Images\SmallDownload02.gif" />
+    <Content Include="Images\up.gif" />
+    <Content Include="Images\User.gif" />
+    <Content Include="Images\User_Deactive.gif" />
+    <Content Include="Images\view.gif" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DangKyThanhVien.aspx.cs">
+      <DependentUpon>DangKyThanhVien.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DangKyThanhVien.aspx.designer.cs">
+      <DependentUpon>DangKyThanhVien.aspx</DependentUpon>
+    </Compile>
     <Compile Include="DonDatHang.aspx.cs">
       <DependentUpon>DonDatHang.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -96,6 +144,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Scripts\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

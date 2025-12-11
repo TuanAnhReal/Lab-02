@@ -4,7 +4,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title></title>
+    <title>ĐƠN ĐẶT HÀNG</title>
     <style type="text/css">
         .auto-style1 {
             width: 74%;
@@ -38,12 +38,10 @@
         .auto-style15 {
             height: 23px;
         }
-            table {
-        border: 2px solid green;     /* viền ngoài */
-        border-collapse: collapse;   /* gộp viền */
-    }
-
-    }
+        table {
+            border: 2px solid green; /* viền ngoài */
+            border-collapse: collapse; /* gộp viền */
+        }
         .auto-style16 {
             width: 90px;
         }
@@ -71,6 +69,11 @@
             text-align: center;
             height: 38px;
         }
+        /* Style for validation messages */
+        .validator {
+            color: red;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body style="height: 366px; width: 849px; margin-top: 24px">
@@ -84,38 +87,50 @@
             <tr>
                 <td class="auto-style14">Khách hàng</td>
                 <td class="auto-style15">
-                    <input id="Text1" class="auto-style21" type="text" /></td>
+                    <asp:TextBox ID="txtKhachHang" runat="server" CssClass="auto-style21"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvKhachHang" runat="server" ControlToValidate="txtKhachHang" ErrorMessage="Họ tên không được bỏ trống" CssClass="validator">(*)</asp:RequiredFieldValidator>
+                </td>
             </tr>
             <tr>
                 <td class="auto-style4">Địa chỉ</td>
                 <td>
-                    <input id="Text2" class="auto-style20" type="text" /></td>
+                    <asp:TextBox ID="txtDiaChi" runat="server" CssClass="auto-style20"></asp:TextBox>
+                </td>
             </tr>
             <tr>
                 <td class="auto-style4">Mã số thuế</td>
                 <td>
-                    <input id="Text3" class="auto-style19" type="text" /></td>
+                    <asp:TextBox ID="txtMaSoThue" runat="server" CssClass="auto-style19"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvMaSoThue" runat="server" ControlToValidate="txtMaSoThue" ErrorMessage="Mã số thuế không được bỏ trống" CssClass="validator">(*)</asp:RequiredFieldValidator>
+                </td>
             </tr>
             <tr>
                 <td class="auto-style5" style="border:2px solid green;">
                     Chọn các loại bánh sau:
-                    <asp:DropDownList ID="DropDownList1" runat="server" Height="16px" Width="207px" CssClass="auto-style23">
-                    </asp:DropDownList>
+                    <asp:DropDownList ID="ddlLoaiBanh" runat="server" Height="16px" Width="207px" CssClass="auto-style23"></asp:DropDownList>
                     Số lượng
-                    <input id="Text4" type="number" class="auto-style16" /> cái
-                    
+                    <asp:TextBox ID="txtSoLuong" runat="server" Text="1" TextMode="Number" CssClass="auto-style16"></asp:TextBox> cái
+                    <asp:RequiredFieldValidator ID="rfvSoLuong" runat="server" ControlToValidate="txtSoLuong" ErrorMessage="Số lượng không được bỏ trống" CssClass="validator">(*)</asp:RequiredFieldValidator>
+                    <asp:RangeValidator ID="rvSoLuong" runat="server" ControlToValidate="txtSoLuong" ErrorMessage="Số lượng phải &gt; 0" CssClass="validator" MinimumValue="1" MaximumValue="10000000" Type="Integer" Display="Dynamic">(*)</asp:RangeValidator>
                     <br />
-                    <asp:ImageButton ID="ImageButton1" runat="server" Height="23px" ImageUrl="~/Images/Add.gif" Width="27px" OnClick="ImageButton1_Click" />
+                    <asp:ImageButton ID="btnThem" runat="server" Height="23px" ImageUrl="~/Images/Add.gif" Width="27px" OnClick="btnThem_Click" />
                 </td>
                 <td class="auto-style2" style="border:2px solid green;">
                     Danh sách bánh được đặt:
-                    <textarea id="TextArea1" class="auto-style17" name="S1"></textarea>
-                    <asp:ImageButton ID="ImageButton2" runat="server" Height="23px" ImageUrl="~/Images/delete.gif" Width="27px" />
+                    <asp:ListBox ID="lstDanhSachBanh" runat="server" SelectionMode="Multiple" Rows="5" CssClass="auto-style17"></asp:ListBox>
+                    <asp:ImageButton ID="btnXoa" runat="server" Height="23px" ImageUrl="~/Images/delete.gif" Width="27px" OnClick="btnXoa_Click" CausesValidation="False" />
                 </td>
             </tr>
             <tr>
-                <td class="auto-style24" colspan="2" style="border:2px solid green;" >
-                    <input id="Button1" type="button" value="In đơn đặt hàng" class="auto-style13" />
+                <td class="auto-style24" colspan="2" style="border:2px solid green;">
+                    <asp:Button ID="btnDonHang" runat="server" Text="In đơn đặt hàng" CssClass="auto-style13" OnClick="btnDonHang_Click" />
+                    <br />
+                    <asp:ValidationSummary ID="ValidationSummary1" runat="server" ForeColor="Red" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <asp:Label ID="lblHoaDon" runat="server" Text="" Visible="False"></asp:Label>
                 </td>
             </tr>
         </table>
